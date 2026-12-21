@@ -8,3 +8,6 @@ Thumbs.db
 node_modules/
 *.log
 dist/
+
+# Local source material: private lab code, course files with teammates' work, raw videos (reference only, never publish)
+Media/Tmp/

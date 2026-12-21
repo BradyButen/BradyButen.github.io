@@ -148,6 +148,50 @@ button{font-family:var(--sans);cursor:pointer;}
   border:0.5px solid var(--border);border-radius:10px;
   overflow:hidden;margin-bottom:1rem;
 }
+.rcard{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center;
+  background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;
+  padding:1.75rem;margin-bottom:1.5rem;cursor:pointer;position:relative;transition:background 0.15s;
+}
+.rcard:hover{background:var(--bg3);}
+.rcard:hover .pcard-arrow{color:var(--teal);}
+.rcard-media{
+  aspect-ratio:1917/976;background:var(--bg3);border:0.5px solid var(--border);border-radius:6px;
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.rcard-media img,.rcard-media video{width:100%;height:100%;object-fit:cover;}
+.rcard-eyebrow{font-family:var(--mono);font-size:13px;color:var(--text2);letter-spacing:0.06em;margin-bottom:0.6rem;padding-right:1.75rem;}
+.rcard-role{font-family:var(--mono);font-size:14px;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.85rem;}
+@media (max-width:800px){.rcard{grid-template-columns:1fr;gap:1.25rem;}.rcard-media{height:auto;}}
+/* Education card */
+.edu{background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:3rem;}
+.edu-row{padding:1.4rem 2rem;border-bottom:0.5px solid var(--border);}
+.edu-head,.edu-sub{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;}
+.edu-head{margin-bottom:0.3rem;}
+.edu-title{font-size:20px;font-weight:500;color:var(--text);}
+.edu-date,.edu-gpa{font-family:var(--mono);font-size:16px;color:var(--text2);white-space:nowrap;}
+.edu-sub{font-family:var(--mono);font-size:16px;margin-bottom:0.75rem;}
+.edu-conc{color:var(--teal);}
+.edu-gpa b{color:var(--text);font-weight:500;}
+.edu-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.edu-split{display:grid;grid-template-columns:1fr 1fr;align-items:start;}
+.edu-cell{padding:1.4rem 2rem;}
+.edu-cell+.edu-cell{border-left:0.5px solid var(--border);}
+.edu-label{font-family:var(--mono);font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:0.85rem;}
+.edu-cell-h{font-size:20px;font-weight:500;color:var(--text);line-height:1.25;margin-bottom:0.4rem;}
+.edu-cell-p{font-size:16px;color:var(--text2);margin-bottom:0.3rem;}
+.edu-honors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.5rem;}
+.edu-honors li{position:relative;padding-left:1.1rem;font-size:16px;color:var(--text);}
+.edu-honors li span{color:var(--text2);}
+.edu-honors li::before{content:"";position:absolute;left:0;top:0.55em;width:5px;height:5px;border-radius:50%;background:var(--teal);}
+@media (max-width:640px){
+  .edu-row,.edu-cell{padding:1.2rem 1.25rem;}
+  .edu-head,.edu-sub{flex-direction:column;align-items:flex-start;gap:0.2rem;}
+  .edu-date,.edu-gpa{white-space:normal;}
+  .edu-conc:empty{display:none;}
+  .edu-split{grid-template-columns:1fr;}
+  .edu-cell+.edu-cell{border-left:none;border-top:0.5px solid var(--border);}
+}
 .pcard{
   background:var(--bg2);padding:1.75rem;
   cursor:pointer;transition:background 0.15s;position:relative;
@@ -325,6 +369,91 @@ button{font-family:var(--sans);cursor:pointer;}
 /* TECH PILLS */
 .tech-row{display:flex;flex-wrap:wrap;gap:0.5rem;padding-top:2rem;border-top:0.5px solid var(--border);margin-top:2rem;}
 
+/* LUNAR PAD: carousels + diagram */
+.lp-car{background:var(--bg2);border:0.5px solid var(--border2);border-radius:8px;overflow:hidden;margin-top:1.25rem;}
+.lp-panels{display:grid;}
+.lp-panel{grid-row:1;grid-column:1;padding:1.25rem;visibility:hidden;}
+.lp-panel.on{visibility:visible;}
+.lp-tabs{display:flex;border-top:0.5px solid var(--border);}
+.lp-split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1.75rem;align-items:center;}
+.lp-split .body-text{margin:0.6rem 0 0;}
+.lp-media{background:#0d1014;border:0.5px solid var(--border);border-radius:6px;overflow:hidden;aspect-ratio:1.6;}
+.lp-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.lp-full{width:100%;height:auto;display:block;border-radius:6px;}
+.lp-cap{border-top:none;padding:0.75rem 0 0;}
+.lp-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.lp-pair .lp-media{aspect-ratio:1;}
+.lp-sub{font-family:var(--mono);font-size:14px;color:var(--text2);padding-top:0.6rem;}
+.lp-hw-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;margin-top:1.25rem;}
+.lp-hw-split .lp-car{max-width:100%;}
+.lp-hw-split .lp-cap{width:0;min-width:100%;}
+.lp-hw{display:flex;justify-content:center;gap:0.75rem;height:440px;}
+.lp-hw>div{height:100%;border:0.5px solid var(--border);border-radius:6px;overflow:hidden;background:#0d1014;}
+.lp-hw img{height:100%;width:auto;display:block;}
+.lp-row{display:flex;gap:1rem;margin-top:1.25rem;align-items:flex-start;}
+.lp-row>.img-block{margin:0;min-width:0;}
+.lp-row img{width:100%;height:auto;display:block;}
+.lp-bare{background:none;border:none;border-radius:0;margin-top:0;overflow:visible;}
+.lp-bare .lp-panel{padding:0;}
+.lp-bare .lp-hw>div{border:none;border-radius:8px;}
+.lp-bare .lp-cap{padding:0.7rem 0 0;}
+.lp-bare .lp-tabs{border-top:none;gap:0.5rem;margin-top:0.85rem;}
+.lp-bare .carousel-tab{flex:0 0 auto;font-size:13px;padding:0.4rem 0.95rem;border:0.5px solid var(--border2);border-radius:999px;}
+.lp-bare .carousel-tab:last-child{border-right:0.5px solid var(--border2);}
+.lp-bare .carousel-tab.active{border-color:var(--teal-dim);}
+.lp-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;}
+.lp-feat{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:1.25rem 1.25rem 1.35rem;}
+.lp-feat .ti{font-size:22px;color:var(--teal);display:block;margin-bottom:0.75rem;}
+.lp-feat .card-title{font-size:17px;margin-bottom:0.4rem;}
+@media (max-width:900px){.lp-feats{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.lp-feats{grid-template-columns:1fr;}.lp-stats{grid-template-columns:1fr 1fr;}}
+@media (max-width:800px){
+  .lp-split,.lp-pair{grid-template-columns:1fr;}
+  .lp-hw-split{grid-template-columns:1fr;}
+  .lp-hw{height:340px;}
+  .lp-row{flex-direction:column;}
+}
+@media (max-width:480px){
+  .lp-hw{height:260px;gap:0.5rem;}
+  .lp-tabs .carousel-tab{font-size:12px;letter-spacing:0.04em;}
+}
+
+/* QUADROTOR PAGE */
+.lp-media video{width:100%;height:100%;object-fit:cover;display:block;}
+.qd-flow{display:flex;align-items:stretch;gap:0.4rem;margin-top:1.5rem;}
+.qd-step{flex:1;min-width:0;background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:0.9rem;}
+.qd-step.qd-core{border-color:var(--teal-dim);background:var(--teal-bg);}
+.qd-step .card-title{margin-top:0.6rem;}
+.qd-step .card-desc{margin-top:0.25rem;font-size:14px;}
+.qd-rate{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--teal);background:var(--teal-bg);border:0.5px solid var(--teal-dim);border-radius:999px;padding:0.1rem 0.6rem;}
+.qd-arrow{align-self:center;color:var(--text2);font-size:16px;}
+.qd-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.25rem;}
+@media(max-width:900px){.qd-flow{flex-direction:column;}.qd-arrow{transform:rotate(90deg);}}
+@media(max-width:600px){.qd-pair{grid-template-columns:1fr;}}
+.qd-vid{aspect-ratio:16/10;background:#000;border-radius:6px;overflow:hidden;}
+.qd-vid.qd-169{aspect-ratio:16/9;border-radius:0;}
+.qd-vid video{width:100%;height:100%;object-fit:contain;display:block;}
+
+.sd-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;margin-top:1.5rem;}
+.sd-heat-card{background:var(--bg2);border:0.5px solid var(--border2);border-radius:8px;padding:1.25rem;margin-top:1.25rem;}
+.sd-heat-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.1rem;}
+.sd-pill{font-family:var(--mono);font-size:13px;padding:0.4rem 0.95rem;border:0.5px solid var(--border2);border-radius:999px;background:none;color:var(--text2);cursor:pointer;transition:all 0.15s;}
+.sd-pill:hover{color:var(--text);}
+.sd-pill.on{color:var(--teal);background:var(--teal-bg);border-color:var(--teal-dim);}
+.sd-heat-wrap{display:flex;align-items:stretch;gap:0.5rem;}
+.sd-ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:12px;color:var(--text2);text-align:center;}
+.sd-heat{flex:1;min-width:0;display:grid;grid-template-columns:2.6rem repeat(7,minmax(0,1fr));gap:2px;}
+.sd-cell{aspect-ratio:2.4;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;cursor:default;}
+.sd-cell.sd-train{outline:2px solid var(--text);outline-offset:-2px;}
+.sd-cell:hover{outline:2px solid var(--teal);outline-offset:-2px;}
+.sd-axis{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--text2);}
+.sd-xlab{font-family:var(--mono);font-size:12px;color:var(--text2);text-align:center;margin-top:0.35rem;padding-left:3.6rem;}
+.sd-heat-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;}
+.sd-readout{font-size:14px;color:var(--text2);min-height:1.4em;}
+.sd-legend{display:flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:12px;color:var(--text2);}
+.sd-ramp{width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in oklab,var(--teal) 4%,var(--bg)),var(--teal));}
+@media(max-width:700px){.sd-modes{grid-template-columns:1fr;}.sd-cell{font-size:11px;aspect-ratio:1.5;}.sd-heat{grid-template-columns:2.2rem repeat(7,minmax(0,1fr));}.sd-xlab{padding-left:3.2rem;}}
+
 /* CAROUSEL NAV TAB */
 .carousel-tab{
   flex:1;font-family:var(--mono);font-size:16px;font-weight:500;
@@ -387,8 +516,9 @@ button{font-family:var(--sans);cursor:pointer;}
   <div class="nav-brand"><div class="nav-dot"></div>Brady Buten</div>
   <div class="nav-tabs">
     <div class="nav-tabs-scroll">
-      <button class="nav-tab" onclick="go('home',this)">Home</button>
-      <button class="nav-tab active" onclick="go('turkey',this)">Turkey Bot</button>
+      <button class="nav-tab active" onclick="go('home',this)">Home</button>
+      <button class="nav-tab" onclick="go('turkey',this)">Turkey Bot</button>
+      <button class="nav-tab" onclick="go('lunar',this)">Lunar Pad</button>
       <button class="nav-tab" onclick="go('incubator',this)">Incubator</button>
       <button class="nav-tab" onclick="go('gm',this)">GM</button>
       <button class="nav-tab" onclick="go('et',this)">ET</button>
@@ -396,6 +526,8 @@ button{font-family:var(--sans);cursor:pointer;}
     <div class="nav-dropdown">
       <button class="nav-tab" id="nav-more-btn">More ▾</button>
       <div class="nav-dropdown-menu">
+        <button class="nav-dropdown-item" onclick="go('quadrotor',document.getElementById('nav-more-btn'))">Aerial Rescue</button>
+        <button class="nav-dropdown-item" onclick="go('selfdriving',document.getElementById('nav-more-btn'))">Freeway RL</button>
         <button class="nav-dropdown-item" onclick="go('linkage',document.getElementById('nav-more-btn'))">Precision Linkage</button>
         <button class="nav-dropdown-item" onclick="go('motionpaint',document.getElementById('nav-more-btn'))">MotionPaint</button>
       </div>
@@ -409,12 +541,12 @@ button{font-family:var(--sans);cursor:pointer;}
 </nav>
 
 <!-- ════════════════ HOME ════════════════ -->
-<div class="view" id="view-home">
+<div class="view active" id="view-home">
 
   <div class="hero">
     <div>
       <h1 class="hero-name">Brady Buten</h1>
-      <p class="hero-desc">Controls and robotics engineer with deployed hardware and shipped production code. Autonomous canine robot to scare turkeys; real-time controls at GM Factory Zero production line; engine control on deployed sprayers at Equipment Technologies. Dual BSE in Mechanical Engineering (Robotics Concentration) and Computer Engineering, with an MSE in Electrical and Computer Engineering (Controls Concentration) in progress.</p>
+      <p class="hero-desc">Controls and robotics engineer with deployed hardware and shipped production code. Autonomous canine robot to scare turkeys; real-time controls at GM Factory Zero production line; engine control on deployed sprayers at Equipment Technologies. Dual BSE in Mechanical Engineering (Robotics Concentration) and Computer Engineering, with an MSE in Electrical and Computer Engineering (Control System Concentration) in progress.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
         <span class="tag tag-teal" style="font-size:15px;">C++ · Python · ROS2</span>
         <span class="tag tag-teal" style="font-size:15px;">Estimation · Planning · Trajectory Optimization</span>
@@ -432,82 +564,118 @@ button{font-family:var(--sans);cursor:pointer;}
   <div class="home-body">
 
     <div class="section-label">Education</div>
-    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:3rem;">
+    <div class="edu">
 
       <!-- MS ECE -->
-      <div style="padding:1.4rem 2rem;border-bottom:0.5px solid var(--border);">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.3rem;">
-          <div style="font-size:20px;font-weight:500;color:var(--text);">Electrical &amp; Computer Engineering MSE</div>
-          <div style="font-family:var(--mono);font-size:16px;color:var(--text2);white-space:nowrap;margin-left:1rem;">University of Michigan · May 2027</div>
+      <div class="edu-row">
+        <div class="edu-head">
+          <div class="edu-title">Electrical &amp; Computer Engineering MSE</div>
+          <div class="edu-date">University of Michigan · May 2027</div>
         </div>
-        <div style="font-family:var(--mono);font-size:16px;color:var(--teal);margin-bottom:0.75rem;">Controls Concentration</div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-          <span class="tag tag-gray">Optimal Control</span>
+        <div class="edu-sub">
+          <div class="edu-conc">Control Systems Concentration</div>
+          <div class="edu-gpa">GPA <b>4.00</b> / 4.00</div>
+        </div>
+        <div class="edu-tags">
           <span class="tag tag-gray">MPC</span>
           <span class="tag tag-gray">Trajectory Optimization</span>
-          <span class="tag tag-gray">GNC</span>
+          <span class="tag tag-gray">Robot Kinematics &amp; Dynamics</span>
+          <span class="tag tag-gray">State Estimation &amp; SLAM</span>
+          <span class="tag tag-gray">Adaptive Control</span>
+          <span class="tag tag-gray">Motion Planning</span>
+          <span class="tag tag-gray">Nonlinear Control</span>
           <span class="tag tag-gray">System Identification</span>
-          <span class="tag tag-gray">Estimation</span>
+          <span class="tag tag-gray">Legged / Whole-Body Control</span>
         </div>
       </div>
 
       <!-- Mechanical Engineering BSE -->
-      <div style="padding:1.4rem 2rem;border-bottom:0.5px solid var(--border);">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.3rem;">
-          <div style="font-size:20px;font-weight:500;color:var(--text);">Mechanical Engineering BSE</div>
-          <div style="font-family:var(--mono);font-size:16px;color:var(--text2);white-space:nowrap;margin-left:1rem;">University of Michigan · May 2026</div>
+      <div class="edu-row">
+        <div class="edu-head">
+          <div class="edu-title">Mechanical Engineering BSE</div>
+          <div class="edu-date">University of Michigan · May 2026</div>
         </div>
-        <div style="font-family:var(--mono);font-size:16px;color:var(--teal);margin-bottom:0.75rem;">Robotics Concentration</div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-          <span class="tag tag-gray">Dynamics &amp; Vibrations</span>
+        <div class="edu-sub">
+          <div class="edu-conc">Robotics Concentration</div>
+          <div class="edu-gpa">GPA <b>3.96</b> / 4.00</div>
+        </div>
+        <div class="edu-tags">
+          <span class="tag tag-gray">Dynamics &amp; Modeling</span>
           <span class="tag tag-gray">Mechanism Design</span>
-          <span class="tag tag-gray">Control System Analysis</span>
-          <span class="tag tag-gray">Experimental Design</span>
+          <span class="tag tag-gray">Feedback Control</span>
+          <span class="tag tag-gray">Sensors &amp; Instrumentation</span>
+          <span class="tag tag-gray">Motors &amp; Actuation</span>
         </div>
       </div>
 
       <!-- Computer Engineering BSE -->
-      <div style="padding:1.4rem 2rem;border-bottom:0.5px solid var(--border);">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.75rem;">
-          <div style="font-size:20px;font-weight:500;color:var(--text);">Computer Engineering BSE</div>
-          <div style="font-family:var(--mono);font-size:16px;color:var(--text2);white-space:nowrap;margin-left:1rem;">University of Michigan · May 2026</div>
+      <div class="edu-row">
+        <div class="edu-head">
+          <div class="edu-title">Computer Engineering BSE</div>
+          <div class="edu-date">University of Michigan · May 2026</div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        <div class="edu-sub">
+          <div class="edu-conc"></div>
+          <div class="edu-gpa">GPA <b>3.90</b> / 4.00</div>
+        </div>
+        <div class="edu-tags">
           <span class="tag tag-gray">Embedded Control</span>
           <span class="tag tag-gray">Real-time Systems</span>
           <span class="tag tag-gray">Data Structures &amp; Algorithms</span>
           <span class="tag tag-gray">Digital Control</span>
+          <span class="tag tag-gray">I2C / SPI / UART / CAN</span>
         </div>
       </div>
 
       <!-- Honors + Teaching -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:start;">
+      <div class="edu-split">
 
-        <div style="padding:1.4rem 2rem;border-right:0.5px solid var(--border);">
-          <div style="font-family:var(--mono);font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:0.85rem;">Grades and Honors</div>
-          <div style="font-family:var(--mono);font-size:20px;font-weight:500;color:var(--text);line-height:1;margin-bottom:0.4rem;">GPA: 3.93</div>
-          <div style="font-size:16px;color:var(--text2);margin-bottom:0.3rem;">Summa Cum Laude · Dean's List</div>
-          <div style="font-size:16px;color:var(--text2);margin-bottom:0.3rem;">Angell Scholar · 6 Consecutive Straight-A Semesters</div>
+        <div class="edu-cell">
+          <div class="edu-label">Honors</div>
+          <ul class="edu-honors">
+            <li>Summa Cum Laude</li>
+            <li>Angell Scholar <span>· 6 consecutive straight-A semesters</span></li>
+            <li>Dean's List</li>
+          </ul>
         </div>
 
-        <div style="padding:1.4rem 2rem;">
-          <div style="font-family:var(--mono);font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-bottom:0.85rem;">Teaching Experience</div>
-          <div style="font-size:20px;font-weight:500;color:var(--text);line-height:1;margin-bottom:0.4rem;">Lead Instructional Assistant · 5 Semesters</div>
-          <div style="font-size:16px;color:var(--text2);margin-bottom:0.65rem;">Thermodynamics · University of Michigan</div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+        <div class="edu-cell">
+          <div class="edu-label">Teaching Experience</div>
+          <div class="edu-cell-h">Lead Instructional Assistant · 5 Semesters</div>
+          <div class="edu-cell-p" style="margin-bottom:0.65rem;">Thermodynamics · University of Michigan</div>
+          <div class="edu-tags">
             <span class="tag tag-gray">Course Logistics</span>
             <span class="tag tag-gray">Lectures</span>
-            <span class="tag tag-gray">Team Mentoring</span>
+            <span class="tag tag-gray">Hiring & Onboarding</span>
           </div>
         </div>
 
       </div>
     </div>
 
+    <div class="section-label">Research</div>
+    <div class="rcard" onclick="go('lunar',null)">
+      <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
+      <div class="rcard-media">
+        <img src="Media\LunarPad\Lunar_BuildTab.png" alt="Lunar Pad Simulator Build tab with robots, pads, and fault generators" style="object-position:center;">
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-eyebrow">[Lab Name] · University of Michigan · Fall 2026</div>
+        <div class="pcard-title">Lunar Pad Simulator</div>
+        <div class="rcard-role">Graduate Researcher</div>
+        <div class="pcard-desc">Built a modular ROS 2 simulator for fleets of up to 50 robots maintaining lunar landing pads. Swappable task allocators and deadlock-breaking behavior heuristics, a browser UI for building and supervising experiments, and a bridge to real MBot hardware.</div>
+        <div class="pcard-tags" style="margin:1.25rem 0 0;">
+          <span class="tag tag-teal">Multi-Robot</span>
+          <span class="tag tag-teal">Simulation</span>
+          <span class="tag tag-teal">ROS 2 · Nav2</span>
+        </div>
+      </div>
+    </div>
+
     <div class="section-label">Sponsored Projects</div>
     <div class="proj-grid">
 
-      <div class="pcard" onclick="go('turkey',document.querySelectorAll('.nav-tab')[1])">
+      <div class="pcard" onclick="go('turkey',null)">
         <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
         <div class="pcard-media">
           <img src="Media\TurkeyRobot\TurkeyRobot_Showdown.png" alt="Turkey bot">
@@ -520,7 +688,7 @@ button{font-family:var(--sans);cursor:pointer;}
         <div class="pcard-desc">Michigan's wild turkeys have started attacking people. The DNR needed something to fight back, so we built a robot dog. Computer vision, UKF sensor fusion, A* path planning, MPC, and canine pose control on a Raspberry Pi 5. Tested in the field scaring a real turkey flock.</div>
       </div>
 
-      <div class="pcard" onclick="go('incubator',document.querySelectorAll('.nav-tab')[2])">
+      <div class="pcard" onclick="go('incubator',null)">
         <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
         <div class="pcard-media">
           <img src="Media\Incubator\Incubator_Hero.png" alt="Cell incubator">
@@ -537,7 +705,7 @@ button{font-family:var(--sans);cursor:pointer;}
 
     <div class="section-label">Internship Experience</div>
 
-    <div class="exp-hero-card" onclick="go('gm',document.querySelectorAll('.nav-tab')[3])">
+    <div class="exp-hero-card" onclick="go('gm',null)">
       <img src="Media\GM\GM_FactoryFloor.png" alt="GM Factory Zero production floor">
       <div class="exp-hero-overlay">
         <div class="exp-hero-eyebrow">General Motors: Factory ZERO</div>
@@ -547,7 +715,7 @@ button{font-family:var(--sans);cursor:pointer;}
       </div>
     </div>
 
-    <div class="exp-hero-card" onclick="go('et',document.querySelectorAll('.nav-tab')[4])">
+    <div class="exp-hero-card" onclick="go('et',null)">
       <img src="Media\ET\ET_InsideSprayer.jpg" alt="Equipment Technologies: inside Apache sprayer" style="object-position:center 30%;">
       <div class="exp-hero-overlay">
         <div class="exp-hero-eyebrow">Equipment Technologies</div>
@@ -559,6 +727,33 @@ button{font-family:var(--sans);cursor:pointer;}
 
     <div class="section-label">Course Projects</div>
     <div class="proj-grid">
+
+      <div class="pcard" onclick="go('quadrotor',document.getElementById('nav-more-btn'))">
+        <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
+        <div class="pcard-media">
+          <img src="Media\Quadrotor\Quad_Hero.png" alt="Four quadrotors carrying a stretcher through a forest" style="object-position:center;">
+        </div>
+        <div class="pcard-tags">
+          <span class="tag tag-teal">AERO 740</span>
+          <span class="tag tag-teal">NMPC · ROS 2 · MuJoCo</span>
+        </div>
+        <div class="pcard-title">Cooperative Aerial Rescue</div>
+        <div class="pcard-desc">A simulated rescue where four drones work together to carry a stretcher on cables through a forest and land it on target. I designed the system and built the simulation, planning, and control.</div>
+      </div>
+
+      <div class="pcard" onclick="go('selfdriving',document.getElementById('nav-more-btn'))">
+        <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
+        <div class="pcard-media">
+          <div class="dot-grid"></div>
+          <img src="Media\SelfDriving\SD_Hero.jpg" alt="Reinforcement Learning for Freeway Driving">
+        </div>
+        <div class="pcard-tags">
+          <span class="tag tag-teal">NAV 565</span>
+          <span class="tag tag-teal">PPO · MPC · MetaDrive</span>
+        </div>
+        <div class="pcard-title">Reinforcement Learning for Freeway Driving</div>
+        <div class="pcard-desc">A comparison of how much driving to hand a learned policy versus a classical controller. Letting RL pick lanes and speeds while an MPC handled safety was the fastest and held up in traffic it never trained on.</div>
+      </div>
 
       <div class="pcard" onclick="go('linkage',document.getElementById('nav-more-btn'))">
         <i class="ti ti-arrow-right pcard-arrow" aria-hidden="true"></i>
@@ -584,23 +779,6 @@ button{font-family:var(--sans);cursor:pointer;}
         </div>
         <div class="pcard-title">MotionPaint</div>
         <div class="pcard-desc">Gesture-controlled memory game across two wireless STM32 nodes linked by a custom protocol. Dual-glove sensor fusion and a camera-based calibration routine drive real-time gesture tracking.</div>
-      </div>
-
-      <div class="pcard-soon" style="padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--teal-dim);border:0.5px solid var(--teal-dim);align-items:stretch;">
-        <div style="background:var(--bg2);padding:1.75rem 2rem;">
-          <div class="pcard-tags">
-            <span class="tag tag-teal">INCOMING · FALL 2026</span>
-          </div>
-          <div class="pcard-title">Quadrotor Control</div>
-          <div class="pcard-desc">Will cover online learning, constrained MPC, and non-stochastic control for quadrotors in aerodynamically uncertain environments. Target tracking, mapping, and exploration. C++/Python/ROS from simulation to hardware.</div>
-        </div>
-        <div style="background:var(--bg2);padding:1.75rem 2rem;">
-          <div class="pcard-tags">
-            <span class="tag tag-teal">INCOMING · FALL 2026</span>
-          </div>
-          <div class="pcard-title">Robotics Systems Lab</div>
-          <div class="pcard-desc">Graduate lab split into BotLab and ArmLab: SLAM and PID control on a ROS2-based mobile robot, then kinematics and object detection on a 6-DOF manipulator. Simulation through to real hardware.</div>
-        </div>
       </div>
 
     </div>
@@ -702,7 +880,7 @@ button{font-family:var(--sans);cursor:pointer;}
 
 
 <!-- ════════════════ TURKEY BOT ════════════════ -->
-<div class="view active" id="view-turkey">
+<div class="view" id="view-turkey">
 <div class="detail" style="max-width:var(--max);">
   <button class="back-btn" onclick="go('home',document.querySelectorAll('.nav-tab')[0])">
     <i class="ti ti-arrow-left" aria-hidden="true"></i> Home
@@ -1290,6 +1468,238 @@ button{font-family:var(--sans);cursor:pointer;}
 </div><!-- /turkey -->
 
 
+<!-- ════════════════ LUNAR PAD SIMULATOR ════════════════ -->
+<div class="view" id="view-lunar">
+<div class="detail" style="max-width:var(--max);">
+  <button class="back-btn" onclick="go('home',document.querySelectorAll('.nav-tab')[0])">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Home
+  </button>
+
+  <div class="hero-media">
+    <img src="Media\LunarPad\Lunar_BuildTab.png" alt="Simulator Build tab with robots, lunar pads, and fault generators">
+  </div>
+
+  <div class="detail-meta" style="margin-top:1.25rem;">Graduate Researcher · [Lab Name] · Fall 2026</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;margin-bottom:2rem;">
+    <h1 class="detail-title" style="margin-bottom:0;">Lunar Pad Simulator</h1>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a href="Media\LunarPad\LunarLandingPad_FinalReport.pdf" target="_blank" class="btn-link">↗ Final Report</a>
+      <a href="#" target="_blank" class="btn-link">↗ [Github]</a>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Overview</div>
+    <h2 class="section-h">A simulator for robot fleets that maintain lunar landing pads</h2>
+    <p class="body-text">Rocket plumes blast loose regolith at high speed, so a sustained lunar outpost needs hardened landing pads, and those pads crack, wear, and collect debris over time. Proposals call for fleets of small robots to keep them maintained, but coordinating a fleet is where things break: poor task allocation, robots stalling, and robots deadlocking each other. Existing simulators either model every robot in full 3D physics, which gets too expensive at fleet scale, or weren't built for lunar operations. I built a lightweight multi-robot simulator on ROS 2 so the lab can define experiments, swap coordination algorithms, and measure the results across fleets of up to 50 heterogeneous robots.</p>
+    <div class="img-block">
+      <div class="img-inner tall" style="height:480px;">
+        <!-- Replace with: <video src="Media\LunarPad\Lunar_Overview.mp4" controls style="width:100%;height:100%;object-fit:contain;background:#000;"></video> -->
+        <div class="dot-grid"></div>
+        <span class="pcard-placeholder">[ overview video ]</span>
+      </div>
+      <div class="img-caption">[Caption]</div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Under the hood</div>
+    <h2 class="section-h">Built like production robot software, not a toy sim</h2>
+    <p class="body-text">The simulator runs on ROS 2 Jazzy with Nav2, in C++, Python, and a TypeScript browser console. The design rule was that every robot runs the same software a real one would, and everything a researcher might want to compare can be swapped without a restart.</p>
+    <div class="metrics lp-stats" style="margin-top:1.5rem;margin-bottom:0.75rem;padding-bottom:0;border-bottom:none;">
+      <div class="mcard"><div class="mcard-val">50</div><div class="mcard-key">Robots in one run</div></div>
+      <div class="mcard"><div class="mcard-val">~250</div><div class="mcard-key">ROS 2 nodes at full scale</div></div>
+      <div class="mcard"><div class="mcard-val">~1 s</div><div class="mcard-key">To branch a run</div></div>
+      <div class="mcard"><div class="mcard-val">41</div><div class="mcard-key">Scenario regression tests</div></div>
+    </div>
+    <div class="lp-feats">
+      <div class="lp-feat">
+        <i class="ti ti-arrows-exchange" aria-hidden="true"></i>
+        <div class="card-title">Hot-swappable modules</div>
+        <div class="card-desc">Nav2 profiles, behavior heuristics, task allocators, robot archetypes, and fault generators all swap mid-run, per robot or per fleet, without restarting anything.</div>
+      </div>
+      <div class="lp-feat">
+        <i class="ti ti-box-multiple" aria-hidden="true"></i>
+        <div class="card-title">A real Nav2 stack per robot</div>
+        <div class="card-desc">Every robot runs its own planner, controller, behavior, and safety nodes as composable nodes in an isolated container, and only sees what its sensor window would.</div>
+      </div>
+      <div class="lp-feat">
+        <i class="ti ti-heartbeat" aria-hidden="true"></i>
+        <div class="card-title">Lifecycle-managed and supervised</div>
+        <div class="card-desc">Every component is a ROS 2 lifecycle node. An orchestrator health-checks each one, restarts what goes down, and tears down a 50-robot fleet in about 4 seconds.</div>
+      </div>
+      <div class="lp-feat">
+        <i class="ti ti-file-code" aria-hidden="true"></i>
+        <div class="card-title">Rules as data, not code</div>
+        <div class="card-desc">Robot actions and tasks are written in a PDDL-inspired YAML language and type-checked at load, so a new robot type or job is a config file, not a code change.</div>
+      </div>
+      <div class="lp-feat">
+        <i class="ti ti-git-branch" aria-hidden="true"></i>
+        <div class="card-title">Branchable, recorded runs</div>
+        <div class="card-desc">Every run is recorded to rosbag. Any moment can be revisited, branched with one change, and compared side by side, all from a fixed seed so comparisons are fair.</div>
+      </div>
+      <div class="lp-feat">
+        <i class="ti ti-network" aria-hidden="true"></i>
+        <div class="card-title">Scaled past middleware limits</div>
+        <div class="card-desc">At around 250 nodes, Fast DDS started dropping service replies during discovery. Moving to Cyclone DDS and raising its participant limit got 50 robots booting cleanly.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Operator interface</div>
+    <h2 class="section-h">Build, run, and analyze, with a human in the loop</h2>
+    <p class="body-text">The browser interface follows the experiment workflow. Build lets users drag and drop robots, pads, chargers, and obstacles, and define new robot archetypes. Run animates the simulation live, and in review mode it pauses so an operator can approve, reroute, or reassign each robot's plan. Analyze plots tasks completed, stalls, and fleet utilization, and exports everything to CSV for further analysis.</p>
+    <div class="lp-row">
+      <div class="img-block" style="flex:1.069;">
+        <img src="Media\LunarPad\Lunar_PlanReplans.png" alt="Operator replans on a lunar pad">
+        <div class="img-caption">Operator replans: a detour, a reordered scan, and a task handed to another robot</div>
+      </div>
+      <div class="img-block" style="flex:1.662;">
+        <img src="Media\LunarPad\Lunar_ArchetypeEditor.png" alt="Lifter archetype editor">
+        <div class="img-caption">Archetype editor: footprint, speed, battery, and Nav2 profile per robot type</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Behavior heuristics</div>
+    <h2 class="section-h">Breaking deadlock when thirty robots share the same pads</h2>
+    <p class="body-text">Nav2 plans around static obstacles but has no strategy for other robots that are also moving and replanning. I added a supervisory layer that leaves Nav2 in control until a conflict is detected, then takes over motion commands until it clears. Each heuristic is a plugin that can be swapped per robot at runtime.</p>
+
+    <div class="lp-car">
+      <div class="lp-panels">
+        <div class="lp-panel on">
+          <div class="lp-split">
+            <div class="lp-media"><img src="Media\LunarPad\Lunar_Nav2Deadlock.png" alt="Robots deadlocked with Nav2 only"></div>
+            <div>
+              <div class="label-mini teal">The problem</div>
+              <p class="body-text">With Nav2 alone, every other robot is just a moving obstacle. When scanners converge on the same pad, they block each other's paths, replan into each other, and lock up. In this run the upper cluster jammed and a smaller deadlock near the bottom never cleared for the rest of the experiment.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lp-panel">
+          <div class="lp-split">
+            <div class="lp-media"><img src="Media\LunarPad\Lunar_RightHandHeuristic.png" alt="Robots escaping deadlock with the right-hand heuristic"></div>
+            <div>
+              <div class="label-mini teal">Fully decentralized</div>
+              <p class="body-text">Modeled on a roundabout. After a few failed replans, a robot draws a virtual circle centered on its neighbors within a 10 m window and drives counterclockwise around it at reduced speed until it can rejoin its original path. It only needs to know where nearby robots are, which a real robot could get from cameras or radar.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lp-panel">
+          <div class="lp-split">
+            <div class="lp-media"><img src="Media\LunarPad\Lunar_SingleGoHeuristic.png" alt="Single-go heuristic releasing one robot from a zone"></div>
+            <div>
+              <div class="label-mini teal">Centrally coordinated</div>
+              <p class="body-text">Stalled robots ask a coordinator for help. It groups them into a 10 by 10 m zone and releases one at a time, starting with the robot nearest the edge since it is least likely to be boxed in. If several rounds pass with no progress, a fallback sends every robot back out the side it came from.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lp-panel">
+          <div class="lp-split">
+            <div class="lp-media"><img src="Media\LunarPad\Lunar_VelocityObstacleHeuristic.png" alt="Robots avoiding predicted collisions with the velocity-obstacle heuristic"></div>
+            <div>
+              <div class="label-mini teal">Predictive</div>
+              <p class="body-text">Each robot projects its neighbors' paths forward, assuming they won't yield. If its own path comes too close, it samples alternative waypoints, throws out any that collide, and takes the one that deviates least from its plan. If nothing works, it backs slowly away from the robot it's stuck on.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-tabs">
+        <button class="carousel-tab active" onclick="lpCarGo(this,0)">None</button>
+        <button class="carousel-tab" onclick="lpCarGo(this,1)">Right-Hand</button>
+        <button class="carousel-tab" onclick="lpCarGo(this,2)">Single-Go</button>
+        <button class="carousel-tab" onclick="lpCarGo(this,3)">Velocity Obstacle</button>
+      </div>
+    </div>
+
+    <p class="body-text" style="margin-top:2rem;">To compare them, I ran 30 scanners across four pads for 50 minutes per configuration. All three heuristics completed more tasks than Nav2 alone and cut stall incidents from 57 to between 7 and 16. Right-hand came out slightly ahead, though with untuned parameters the ranking between the three could still shift. The main contribution is less the numbers than the infrastructure that makes comparisons like this easy to run.</p>
+
+    <div class="lp-car">
+      <div class="lp-panels">
+        <div class="lp-panel on">
+          <img src="Media\LunarPad\Lunar_HeuristicTasksDone.png" alt="Tasks completed over time per heuristic" class="lp-full">
+          <div class="img-caption lp-cap">Tasks completed: Nav2 alone (blue) flattens out once deadlocks set in</div>
+        </div>
+        <div class="lp-panel">
+          <img src="Media\LunarPad\Lunar_HeuristicStalls.png" alt="Stall incidents over time per heuristic" class="lp-full">
+          <div class="img-caption lp-cap">Stall incidents: 57 with Nav2 alone, 7 to 16 with a heuristic</div>
+        </div>
+      </div>
+      <div class="lp-tabs">
+        <button class="carousel-tab active" onclick="lpCarGo(this,0)">Tasks Completed</button>
+        <button class="carousel-tab" onclick="lpCarGo(this,1)">Stall Incidents</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Task allocation</div>
+    <h2 class="section-h">Stationing robots instead of chasing the nearest task</h2>
+    <p class="body-text">The allocator is swappable too, with three greedy baselines for future research to beat. Greedy nearest sends each free robot to its closest task, which looked efficient but made the whole fleet swarm one pad, exhaust it, then migrate together to the next. A stationed variant splits robots across zones around each pad. It starts slower because robots travel to their stations first, then pulls ahead with steadier throughput.</p>
+
+    <div class="lp-car">
+      <div class="lp-panels">
+        <div class="lp-panel on">
+          <div class="lp-pair">
+            <div><div class="lp-media"><img src="Media\LunarPad\Lunar_GreedyNearest_Start.png" alt="Greedy nearest: robots crowd PAD-1"></div><div class="lp-sub">Start: the whole fleet crowds PAD-1</div></div>
+            <div><div class="lp-media"><img src="Media\LunarPad\Lunar_GreedyNearest_Mid.png" alt="Greedy nearest: robots split between PAD-2 and PAD-3"></div><div class="lp-sub">Later: it splits for PAD-2 and PAD-3, then swings back</div></div>
+          </div>
+        </div>
+        <div class="lp-panel">
+          <div class="lp-pair">
+            <div><div class="lp-media"><img src="Media\LunarPad\Lunar_StationedGreedy_Start.png" alt="Stationed: robots spread to assigned pads"></div><div class="lp-sub">Start: robots head to their assigned pads</div></div>
+            <div><div class="lp-media"><img src="Media\LunarPad\Lunar_StationedGreedy_Mid.png" alt="Stationed: robots remain in their zones"></div><div class="lp-sub">Midway: each group stays on its own pad</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="lp-tabs">
+        <button class="carousel-tab active" onclick="lpCarGo(this,0)">Greedy Nearest</button>
+        <button class="carousel-tab" onclick="lpCarGo(this,1)">Stationed</button>
+      </div>
+    </div>
+
+    <div class="img-block" style="margin-top:1.25rem;">
+      <img src="Media\LunarPad\Lunar_AllocatorTasksDone.png" alt="Tasks completed, greedy nearest vs stationed" style="width:100%;height:auto;display:block;">
+      <div class="img-caption">Tasks completed over 20 minutes: stationed (orange) vs greedy nearest (blue)</div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Hardware</div>
+    <h2 class="section-h">The same stack driving a real robot</h2>
+    <div class="lp-hw-split">
+      <p class="body-text" style="margin:0;">As a proof of concept for future physical experiments, I connected the stack to an MBot over Wi-Fi through a custom ROS 2 bridge. In hardware mode, the world module reads poses from the robot instead of simulating them, and the task allocator, Nav2, behavior heuristics, and data collection all run unchanged. Pose currently comes from wheel odometry, which drifts, so the MBot's lidar is the next step for localization before real multi-robot trials.</p>
+      <div class="lp-car lp-bare">
+        <div class="lp-panels">
+          <div class="lp-panel on">
+            <div class="lp-hw">
+              <div class="lp-hw-sim"><img src="Media\LunarPad\Lunar_HardwareSim_Start.png" alt="Simulator view at start"></div>
+              <div class="lp-hw-photo"><img src="Media\LunarPad\Lunar_HardwareMBot_Start.png" alt="MBot at its starting position"></div>
+            </div>
+            <div class="img-caption lp-cap">Sim and real layout: blue and red folders are SCAN-1 and SCAN-2</div>
+          </div>
+          <div class="lp-panel">
+            <div class="lp-hw">
+              <div class="lp-hw-sim"><img src="Media\LunarPad\Lunar_HardwareSim_Waypoint.png" alt="Simulator view at SCAN-2"></div>
+              <div class="lp-hw-photo"><img src="Media\LunarPad\Lunar_HardwareMBot_Waypoint.png" alt="MBot at SCAN-2"></div>
+            </div>
+            <div class="img-caption lp-cap">Sent to SCAN-2 for a scan, the MBot lands roughly on the waypoint</div>
+          </div>
+        </div>
+        <div class="lp-tabs">
+          <button class="carousel-tab active" onclick="lpCarGo(this,0)">Start</button>
+          <button class="carousel-tab" onclick="lpCarGo(this,1)">At SCAN-2</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /lunar -->
+
+
+
 <!-- ════════════════ INCUBATOR ════════════════ -->
 <div class="view" id="view-incubator">
 <div class="detail" style="max-width:var(--max);">
@@ -1399,6 +1809,202 @@ button{font-family:var(--sans);cursor:pointer;}
 
 </div>
 </div><!-- /incubator -->
+
+
+<!-- ════════════════ QUADROTOR CONTROL ════════════════ -->
+<div class="view" id="view-quadrotor">
+<div class="detail" style="max-width:var(--max);">
+  <button class="back-btn" onclick="go('home',document.querySelectorAll('.nav-tab')[0])">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Home
+  </button>
+
+  <div class="hero-media">
+    <img src="Media\Quadrotor\Quad_Hero.png" alt="Four drones carrying a stretcher on cables through a forest in MuJoCo">
+  </div>
+
+  <div class="detail-meta" style="margin-top:1.25rem;">AERO 740 Final Project · University of Michigan · Fall 2026</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;margin-bottom:2rem;">
+    <h1 class="detail-title" style="margin-bottom:0;">Cooperative Aerial Rescue</h1>
+    <a href="#" target="_blank" class="btn-link">↗ [Github]</a>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Overview</div>
+    <h2 class="section-h">Four drones carrying one stretcher through a forest</h2>
+    <p class="body-text">Several drones can lift a load that one drone cannot, but only if they coordinate. With the load hanging on cables, it swings, each drone feels the others pulling through it, and the formation is too wide for gaps a single drone could fly through. In simulation, four heavy-lift drones carry a rescue stretcher with a casualty through a forested mountain valley, under a low overpass, and land it on a pad.</p>
+    <p class="body-text">This was our four-person final project for AERO 740. I designed the system architecture and built the simulation, planning, and control. Teammates worked on perception.</p>
+
+    <div class="img-block" style="margin-top:1.5rem;">
+      <div class="qd-vid qd-169"><video src="Media\Quadrotor\Quad_ForestDemo.mp4" poster="Media\Quadrotor\Quad_ForestPoster.jpg" controls playsinline preload="none"></video></div>
+      <div class="img-caption">A full run from takeoff to landing, in simulation</div>
+    </div>
+    <div class="metrics lp-stats" style="margin-top:1rem;margin-bottom:0;padding-bottom:0;border-bottom:none;">
+      <div class="mcard"><div class="mcard-val">4 × 16 kg</div><div class="mcard-key">Heavy-lift drones</div></div>
+      <div class="mcard"><div class="mcard-val">51 kg</div><div class="mcard-key">Stretcher and casualty on 2.5 m cables</div></div>
+      <div class="mcard"><div class="mcard-val">~44 s</div><div class="mcard-key">To fly the ~125 m course</div></div>
+      <div class="mcard"><div class="mcard-val">0.13 m</div><div class="mcard-key">Landing error, with no obstacle contact</div></div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">How it works</div>
+    <h2 class="section-h">Five layers, from the full route down to each motor</h2>
+    <p class="body-text">Each layer looks less far ahead than the one before it, but models the system in more detail and runs faster. The load planner and drone controller follow Sun et al. (Science Robotics, 2025). I built the system around them: the team planner, the obstacle and comfort constraints, the landing mode, and the simulation.</p>
+
+    <div class="qd-flow">
+      <div class="qd-step"><span class="qd-rate">Per goal</span><div class="card-title">Route</div><div class="card-desc">A* finds a path for the load over the terrain.</div></div>
+      <i class="ti ti-chevron-right qd-arrow" aria-hidden="true"></i>
+      <div class="qd-step"><span class="qd-rate">1 Hz</span><div class="card-title">Team path</div><div class="card-desc">MPPI picks a way around each tree that the drones, cables, and stretcher all fit through.</div></div>
+      <i class="ti ti-chevron-right qd-arrow" aria-hidden="true"></i>
+      <div class="qd-step qd-core"><span class="qd-rate">10 Hz</span><div class="card-title">Load plan</div><div class="card-desc">MPC plans the stretcher's motion and cable tensions, then derives each drone's path.</div></div>
+      <i class="ti ti-chevron-right qd-arrow" aria-hidden="true"></i>
+      <div class="qd-step"><span class="qd-rate">100 Hz</span><div class="card-title">Drone control</div><div class="card-desc">INDI on each drone tracks its path and cancels the measured cable pull.</div></div>
+      <i class="ti ti-chevron-right qd-arrow" aria-hidden="true"></i>
+      <div class="qd-step"><span class="qd-rate">500 Hz</span><div class="card-title">Physics</div><div class="card-desc">MuJoCo simulates drones, cables, stretcher, and casualty.</div></div>
+    </div>
+
+    <div class="img-block" style="margin-top:1.25rem;">
+      <div class="qd-vid qd-169"><video src="Media\Quadrotor\Quad_AnnotatedDemo.mp4" poster="Media\Quadrotor\Quad_AnnotatedPoster.jpg" controls playsinline preload="none"></video></div>
+      <div class="img-caption">Planner view: colored lines are the planned paths, teal planes are the free-space corridor the load plan must stay inside</div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Custom maps</div>
+    <h2 class="section-h">From Unreal Engine to MuJoCo</h2>
+    <p class="body-text">MuJoCo has no map editor, so a mountain forest would otherwise mean placing every hill and tree by hand in a model file. I built a pipeline instead: maps are sculpted and laid out in Unreal Engine 5, and a Python exporter turns them into a MuJoCo terrain heightfield plus collision shapes for each obstacle, converting from Unreal's left-handed centimeters to MuJoCo's right-handed meters. Automated tests check that the export matches the original. The rescue course was built this way.</p>
+    <div class="qd-pair">
+      <div class="img-block" style="margin:0;">
+        <div class="img-inner" style="height:auto;aspect-ratio:1.6;">
+          <div class="dot-grid"></div>
+          <span class="pcard-placeholder">[ Unreal Engine editor screenshot ]</span>
+        </div>
+        <div class="img-caption">The map in Unreal Engine 5</div>
+      </div>
+      <div class="img-block" style="margin:0;">
+        <div class="img-inner" style="height:auto;aspect-ratio:1.6;"><img src="Media\Quadrotor\Quad_MuJoCoTerrain.jpg" alt="Exported terrain and trees in MuJoCo" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="img-caption">The same map exported to MuJoCo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Course labs</div>
+    <h2 class="section-h">MPC on a real Crazyflie</h2>
+    <p class="body-text">Before the project, our team's labs built an MPC controller for Crazyflie nanodrones, tested it in Gazebo, and then flew it on hardware.</p>
+    <div class="lp-car">
+      <div class="lp-panels">
+        <div class="lp-panel on">
+          <div class="qd-vid"><video src="Media\Quadrotor\Quad_CrazyflieHardware.mp4" poster="Media\Quadrotor\Quad_HardwarePoster.jpg" controls muted loop playsinline preload="metadata"></video></div>
+          <div class="img-caption lp-cap">MPC flying a Crazyflie on hardware</div>
+        </div>
+        <div class="lp-panel">
+          <div class="qd-vid"><video src="Media\Quadrotor\Quad_GazeboMPC.mp4" poster="Media\Quadrotor\Quad_GazeboPoster.jpg" controls muted loop playsinline preload="metadata"></video></div>
+          <div class="img-caption lp-cap">The same controller in Gazebo simulation</div>
+        </div>
+      </div>
+      <div class="lp-tabs">
+        <button class="carousel-tab active" onclick="qdCarGo(this,0)">Hardware</button>
+        <button class="carousel-tab" onclick="qdCarGo(this,1)">Simulation</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /quadrotor -->
+
+
+<!-- ════════════════ SELF-DRIVING + RL ════════════════ -->
+<div class="view" id="view-selfdriving">
+<div class="detail" style="max-width:var(--max);">
+  <button class="back-btn" onclick="go('home',document.querySelectorAll('.nav-tab')[0])">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Home
+  </button>
+
+  <div class="hero-media">
+    <img src="Media\SelfDriving\SD_Hero.jpg" alt="A red car driving on a three-lane freeway in MetaDrive, with its planned path drawn ahead of it as it passes traffic">
+  </div>
+
+  <div class="detail-meta" style="margin-top:1.25rem;">NAV 565 Final Project · University of Michigan · Fall 2026</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;margin-bottom:2rem;">
+    <h1 class="detail-title" style="margin-bottom:0;">Reinforcement Learning for Freeway Driving</h1>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a href="Media\SelfDriving\SD_FinalReport.pdf" target="_blank" class="btn-link">↗ Final Report</a>
+      <a href="https://github.com/BradyButen/End-to-End-RL-for-Autonomous-Freeway-Driving" target="_blank" class="btn-link">↗ GitHub</a>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Overview</div>
+    <h2 class="section-h">How much of the driving should the AI do?</h2>
+    <p class="body-text">Reinforcement learning can teach a car to drive by trial and error, but a policy that steers and brakes on its own offers no safety guarantees. Classical controllers offer those guarantees, but they are bad at judgment calls like when to pass a slow car. This project asks where the hand-off between the two should sit, on a simulated three-lane freeway with traffic.</p>
+    <p class="body-text">This was a three-person final project for NAV 565. I built the driving stack, all three controllers, the training setup, and the evaluation.</p>
+
+    <div class="lp-car">
+      <div class="lp-panels">
+        <div class="lp-panel on">
+          <div class="qd-vid"><video src="Media\SelfDriving\SD_RLMPC.mp4" poster="Media\SelfDriving\SD_RLMPCPoster.jpg" controls playsinline preload="none"></video></div>
+          <div class="img-caption lp-cap">RL + MPC passing traffic. The blue line is the path the MPC plans ahead.</div>
+        </div>
+        <div class="lp-panel">
+          <div class="qd-vid"><video src="Media\SelfDriving\SD_EndToEnd.mp4" poster="Media\SelfDriving\SD_EndToEndPoster.jpg" controls playsinline preload="none"></video></div>
+          <div class="img-caption lp-cap">An end-to-end policy driving, with its reward terms shown on screen</div>
+        </div>
+      </div>
+      <div class="lp-tabs">
+        <button class="carousel-tab active" onclick="qdCarGo(this,0)">RL + MPC</button>
+        <button class="carousel-tab" onclick="qdCarGo(this,1)">End-to-end</button>
+      </div>
+    </div>
+    <div class="metrics lp-stats" style="margin-top:1rem;margin-bottom:0;padding-bottom:0;border-bottom:none;">
+      <div class="mcard"><div class="mcard-val">63 km/h</div><div class="mcard-key">RL + MPC average speed, against 52 for the rule-based driver</div></div>
+      <div class="mcard"><div class="mcard-val">13 s</div><div class="mcard-key">Faster than the rule-based driver over a ~1 km route</div></div>
+      <div class="mcard"><div class="mcard-val">97%</div><div class="mcard-key">Routes finished, over 300 runs on unseen roads</div></div>
+      <div class="mcard"><div class="mcard-val">≥96%</div><div class="mcard-key">Success in slow traffic, where the other learned controllers failed</div></div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">How it works</div>
+    <h2 class="section-h">One learner, three levels of control</h2>
+    <p class="body-text">All three versions use the same learner (PPO), see the same nearby traffic, earn the same reward, and train for the same amount of driving. The only thing that changes is how much the learned policy controls directly and how much it hands to a classical controller. MetaDrive's built-in rule-based driver, which also drives all the surrounding traffic, is the baseline.</p>
+    <div class="sd-modes">
+      <div class="qd-step"><span class="qd-rate">Policy controls everything</span><div class="card-title">End-to-end</div><div class="card-desc">The policy sets steering and throttle directly, ten times a second.</div></div>
+      <div class="qd-step"><span class="qd-rate">Policy picks the goal</span><div class="card-title">RL + PID</div><div class="card-desc">The policy picks a lane and a target speed. PID loops steer and throttle to follow them.</div></div>
+      <div class="qd-step qd-core"><span class="qd-rate">Policy picks the goal</span><div class="card-title">RL + MPC</div><div class="card-desc">The policy picks a lane and a speed limit. An MPC plans a path that stays clear of other cars and brakes when it has to.</div></div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Robustness</div>
+    <h2 class="section-h">What happens when traffic changes</h2>
+    <p class="body-text">All three policies were trained in one traffic condition, then tested frozen across 42 combinations of traffic density and speed, 100 runs each. In slow traffic, the end-to-end and PID policies rear-end the car ahead, likely because hard braking never came up in training. The MPC brakes for anything in its path no matter what the policy asks for, so RL + MPC holds up.</p>
+    <div class="sd-heat-card">
+      <div class="sd-heat-tabs" role="tablist">
+        <button class="sd-pill" onclick="sdHeat(this,'b0')">Rule-based</button>
+        <button class="sd-pill" onclick="sdHeat(this,'m1')">End-to-end</button>
+        <button class="sd-pill" onclick="sdHeat(this,'m2')">RL + PID</button>
+        <button class="sd-pill on" onclick="sdHeat(this,'m3')">RL + MPC</button>
+      </div>
+      <div class="sd-heat-wrap">
+        <div class="sd-ylab">Traffic density</div>
+        <div class="sd-heat" id="sd-heat"></div>
+      </div>
+      <div class="sd-xlab">Traffic speed (km/h)</div>
+      <div class="sd-heat-foot">
+        <div class="sd-readout" id="sd-readout">Hover a cell for details. The outlined cell is the training condition.</div>
+        <div class="sd-legend"><span>0%</span><span class="sd-ramp"></span><span>100% success</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-section">
+    <div class="eyebrow">Takeaway</div>
+    <h2 class="section-h">Let the policy decide, and let the controller keep it safe</h2>
+    <p class="body-text">The learned policy is good at choosing when to change lanes and how fast to go. Keeping the car out of collisions belongs to a model-based controller, because that safety still holds in conditions the policy never trained on. In fast, dense traffic, many of the remaining RL + MPC failures came from traffic cars merging into it: rerun with lane changes turned off for the traffic, 95% of those failed runs succeeded.</p>
+    <p class="body-text">Getting there took a lot of reward design. Policies found every loophole. When slow driving was cheap, they learned to crawl. When every second cost reward, they learned to quit by driving off the road. One stopped to let traffic pull away, then sped down the empty road.</p>
+  </div>
+</div>
+</div><!-- /selfdriving -->
 
 
 <!-- ════════════════ LINKAGE ════════════════ -->
@@ -1912,6 +2518,42 @@ button{font-family:var(--sans);cursor:pointer;}
 
 
 <script>
+var SD_DATA={
+  b0:[[98,100,93,53,37,36,45],[99,98,95,90,70,61,82],[94,99,98,96,76,82,100],[98,96,98,96,81,86,100],[96,99,100,97,81,91,100],[100,98,99,100,90,97,100]],
+  m1:[[0,0,35,79,76,55,32],[0,0,33,100,86,69,57],[0,0,38,100,99,95,95],[0,0,26,100,100,98,100],[0,1,37,100,100,99,100],[25,33,60,99,100,100,100]],
+  m2:[[0,0,24,54,43,35,37],[0,0,26,96,81,78,81],[0,0,16,99,99,97,99],[0,0,20,99,100,100,100],[0,1,22,98,99,100,100],[36,47,68,100,100,100,100]],
+  m3:[[98,97,96,75,73,63,62],[99,100,97,92,83,83,86],[100,100,98,98,98,96,98],[98,100,99,98,98,100,100],[99,100,100,99,98,100,100],[100,100,100,100,100,100,100]]
+};
+var SD_NAMES={b0:'Rule-based',m1:'End-to-end',m2:'RL + PID',m3:'RL + MPC'};
+function sdHeat(btn, key) {
+  var el = document.getElementById('sd-heat');
+  if (!el) return;
+  if (btn) { btn.parentNode.querySelectorAll('.sd-pill').forEach(function(b){ b.classList.toggle('on', b === btn); }); }
+  var dens = ['0.30','0.25','0.20','0.15','0.10','0.05'], spd = [10,20,30,40,50,60,70], h = '';
+  SD_DATA[key].forEach(function(row, i) {
+    h += '<div class="sd-axis">' + dens[i] + '</div>';
+    row.forEach(function(v, j) {
+      var tip = SD_NAMES[key] + ': ' + v + '% success at density ' + dens[i] + ', traffic at ' + spd[j] + ' km/h' + (i === 3 && j === 3 ? ' (training condition)' : '');
+      h += '<div class="sd-cell' + (i === 3 && j === 3 ? ' sd-train' : '') + '" style="background:color-mix(in oklab,var(--teal) ' + Math.max(4, v) + '%,var(--bg));color:' + (v > 60 ? '#0e0f0f' : 'var(--text)') + '" title="' + tip + '" data-tip="' + tip + '">' + v + '</div>';
+    });
+  });
+  h += '<div></div>' + spd.map(function(s){ return '<div class="sd-axis">' + s + '</div>'; }).join('');
+  el.innerHTML = h;
+  el.onmouseover = function(e) { var t = e.target.getAttribute('data-tip'); if (t) document.getElementById('sd-readout').textContent = t; };
+}
+sdHeat(null, 'm3');
+
+function qdCarGo(btn, n) {
+  btn.closest('.lp-car').querySelectorAll('video').forEach(function(v) { v.pause(); });
+  lpCarGo(btn, n);
+}
+
+function lpCarGo(btn, n) {
+  var car = btn.closest('.lp-car');
+  car.querySelectorAll('.lp-panel').forEach(function(p, i) { p.classList.toggle('on', i === n); });
+  car.querySelectorAll('.carousel-tab').forEach(function(t, i) { t.classList.toggle('active', i === n); });
+}
+
 function activateView(id, anchor) {
   document.querySelectorAll('video').forEach(v => v.pause());
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1938,18 +2580,18 @@ function go(id, btn, anchor) {
     btn.classList.add('active');
   }
   history.pushState({ view: id, anchor: anchor || null }, '',
-    id === 'turkey' ? window.location.pathname : '#' + id);
+    id === 'home' ? window.location.pathname : '#' + id);
 }
 
 window.addEventListener('popstate', function(e) {
-  var id = (e.state && e.state.view) || 'turkey';
+  var id = (e.state && e.state.view) || 'home';
   activateView(id, null);
 });
 
 (function() {
   var hash = window.location.hash.slice(1);
-  var id = (hash && document.getElementById('view-' + hash)) ? hash : 'turkey';
-  if (id !== 'turkey') activateView(id, null);
+  var id = (hash && document.getElementById('view-' + hash)) ? hash : 'home';
+  if (id !== 'home') activateView(id, null);
   history.replaceState({ view: id, anchor: null }, '', window.location.href);
 })();
 </script>

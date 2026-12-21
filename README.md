@@ -6,13 +6,13 @@ A single-page site covering robotics and controls work: an autonomous turkey-det
 
 ## Structure
 
-- `brady_portfolio.html` — the entire site (HTML, CSS, and JS in one file, no build step)
+- `index.html` — the entire site (HTML, CSS, and JS in one file, no build step)
 - `Media/` — images, video, and PDFs referenced by the site, organized per project
 
 ## Running locally
 
-Open `brady_portfolio.html` directly in a browser. No dependencies, no build step required.
+Open `index.html` directly in a browser. No dependencies, no build step required.
 
 ## Routing
 
-The site uses hash-based routing (`#turkey`, `#home`, `#incubator`, `#gm`, `#et`, `#linkage`, `#motionpaint`), so any project page can be linked to directly. The bare URL loads the Turkey Bot project by default.
+The site uses hash-based routing (`#home`, `#turkey`, `#lunar`, `#incubator`, `#gm`, `#et`, `#quadrotor`, `#selfdriving`, `#linkage`, `#motionpaint`), so any project page can be linked to directly. The bare URL loads the home page by default.
