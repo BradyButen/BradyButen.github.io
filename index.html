@@ -660,7 +660,7 @@ button{font-family:var(--sans);cursor:pointer;}
         <img src="Media\LunarPad\Lunar_BuildTab.png" alt="Lunar Pad Simulator Build tab with robots, pads, and fault generators" style="object-position:center;">
       </div>
       <div class="rcard-body">
-        <div class="rcard-eyebrow">[Lab Name] · University of Michigan · Fall 2026</div>
+        <div class="rcard-eyebrow">MAVRIC Lab · University of Michigan · Fall 2026</div>
         <div class="pcard-title">Lunar Pad Simulator</div>
         <div class="rcard-role">Graduate Researcher</div>
         <div class="pcard-desc">Built a modular ROS 2 simulator for fleets of up to 50 robots maintaining lunar landing pads. Swappable task allocators and deadlock-breaking behavior heuristics, a browser UI for building and supervising experiments, and a bridge to real MBot hardware.</div>
@@ -1403,7 +1403,7 @@ button{font-family:var(--sans);cursor:pointer;}
   <div class="blog-section">
     <div class="eyebrow">Reflection</div>
     <h2 class="section-h">Executing with a clear compass</h2>
-    <p class="body-text">Robotics wasn't my background coming in. Navigation, localization, autonomous behavior on real hardware were all new concepts. Breaking down something hard, finding what actually needs to be built, and iterating until it works. That's a pattern I'd developed long before this project. At the end, watching everything work on real hardware against real targets made the effort feel earned. It pointed me toward the kind of engineering I want to center my career around. My graduate school work will be focused on optimal control, trajectory optimization, and estimation to build the theoretical depth to match what I learned empirically here. Next up is quadrotor GNC and flight software for a real University of Michigan CubeSat mission. I may be retired from Corndog, but the line of work it pointed me toward is just getting started.</p>
+    <p class="body-text">Robotics wasn't my background coming in. Navigation, localization, autonomous behavior on real hardware were all new concepts. Breaking down something hard, finding what actually needs to be built, and iterating until it works. That's a pattern I'd developed long before this project. At the end, watching everything work on real hardware against real targets made the effort feel earned. It pointed me toward the kind of engineering I want to center my career around. My graduate school work will be focused on optimal control, trajectory optimization, and estimation to build the theoretical depth to match what I learned empirically here. I may be retired from Corndog, but the line of work it pointed me toward is just getting started.</p>
   </div>
 
   <!-- BEHIND THE BUILD -->
@@ -1479,33 +1479,28 @@ button{font-family:var(--sans);cursor:pointer;}
     <img src="Media\LunarPad\Lunar_BuildTab.png" alt="Simulator Build tab with robots, lunar pads, and fault generators">
   </div>
 
-  <div class="detail-meta" style="margin-top:1.25rem;">Graduate Researcher · [Lab Name] · Fall 2026</div>
+  <div class="detail-meta" style="margin-top:1.25rem;">Graduate Researcher · MAVRIC Lab · University of Michigan · Fall 2026</div>
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;margin-bottom:2rem;">
     <h1 class="detail-title" style="margin-bottom:0;">Lunar Pad Simulator</h1>
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
       <a href="Media\LunarPad\LunarLandingPad_FinalReport.pdf" target="_blank" class="btn-link">↗ Final Report</a>
-      <a href="#" target="_blank" class="btn-link">↗ [Github]</a>
     </div>
   </div>
 
   <div class="blog-section">
     <div class="eyebrow">Overview</div>
     <h2 class="section-h">A simulator for robot fleets that maintain lunar landing pads</h2>
-    <p class="body-text">Rocket plumes blast loose regolith at high speed, so a sustained lunar outpost needs hardened landing pads, and those pads crack, wear, and collect debris over time. Proposals call for fleets of small robots to keep them maintained, but coordinating a fleet is where things break: poor task allocation, robots stalling, and robots deadlocking each other. Existing simulators either model every robot in full 3D physics, which gets too expensive at fleet scale, or weren't built for lunar operations. I built a lightweight multi-robot simulator on ROS 2 so the lab can define experiments, swap coordination algorithms, and measure the results across fleets of up to 50 heterogeneous robots.</p>
+    <p class="body-text">A permanent lunar outpost needs hardened landing pads, and every landing cracks, wears, and scatters debris across them. Proposals call for fleets of small robots to keep the pads maintained, which turns into a coordination problem: how to divide the work, and how to keep robots from stalling or deadlocking each other. Existing simulators either model every robot in full 3D physics, which is too slow at fleet scale, or were not built for this kind of task. I built a lightweight ROS 2 simulator so the lab can set up experiments, swap coordination algorithms, and measure the results with fleets of up to 50 robots of different types.</p>
     <div class="img-block">
-      <div class="img-inner tall" style="height:480px;">
-        <!-- Replace with: <video src="Media\LunarPad\Lunar_Overview.mp4" controls style="width:100%;height:100%;object-fit:contain;background:#000;"></video> -->
-        <div class="dot-grid"></div>
-        <span class="pcard-placeholder">[ overview video ]</span>
-      </div>
-      <div class="img-caption">[Caption]</div>
+      <video src="Media/LunarPad/LunarPad_VideoDemo.mp4" poster="Media/LunarPad/LunarPad_VideoDemo_poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;height:auto;aspect-ratio:1920/1050;display:block;background:#000;"></video>
+      <div class="img-caption">A live run at 4x speed: 11 robots of three types working four pads under the greedy allocator</div>
     </div>
   </div>
 
   <div class="blog-section">
-    <div class="eyebrow">Under the hood</div>
-    <h2 class="section-h">Built like production robot software, not a toy sim</h2>
-    <p class="body-text">The simulator runs on ROS 2 Jazzy with Nav2, in C++, Python, and a TypeScript browser console. The design rule was that every robot runs the same software a real one would, and everything a researcher might want to compare can be swapped without a restart.</p>
+    <div class="eyebrow">Architecture</div>
+    <h2 class="section-h">Every simulated robot runs the stack a real one would</h2>
+    <p class="body-text">The simulator is written in C++ and Python on ROS 2 Jazzy and Nav2, with a TypeScript browser console. Two rules shaped the design: each robot runs the same software it would on hardware, and anything a researcher wants to compare can be swapped without a restart.</p>
     <div class="metrics lp-stats" style="margin-top:1.5rem;margin-bottom:0.75rem;padding-bottom:0;border-bottom:none;">
       <div class="mcard"><div class="mcard-val">50</div><div class="mcard-key">Robots in one run</div></div>
       <div class="mcard"><div class="mcard-val">~250</div><div class="mcard-key">ROS 2 nodes at full scale</div></div>
@@ -1516,40 +1511,40 @@ button{font-family:var(--sans);cursor:pointer;}
       <div class="lp-feat">
         <i class="ti ti-arrows-exchange" aria-hidden="true"></i>
         <div class="card-title">Hot-swappable modules</div>
-        <div class="card-desc">Nav2 profiles, behavior heuristics, task allocators, robot archetypes, and fault generators all swap mid-run, per robot or per fleet, without restarting anything.</div>
+        <div class="card-desc">Nav2 profiles, behavior heuristics, task allocators, robot types, and fault generators can all be changed mid-run, for one robot or the whole fleet.</div>
       </div>
       <div class="lp-feat">
         <i class="ti ti-box-multiple" aria-hidden="true"></i>
-        <div class="card-title">A real Nav2 stack per robot</div>
-        <div class="card-desc">Every robot runs its own planner, controller, behavior, and safety nodes as composable nodes in an isolated container, and only sees what its sensor window would.</div>
+        <div class="card-title">A full Nav2 stack per robot</div>
+        <div class="card-desc">Each robot gets its own planner, controller, behavior, and safety nodes, run as composable nodes in an isolated container. A robot only sees what is inside its sensor range.</div>
       </div>
       <div class="lp-feat">
         <i class="ti ti-heartbeat" aria-hidden="true"></i>
         <div class="card-title">Lifecycle-managed and supervised</div>
-        <div class="card-desc">Every component is a ROS 2 lifecycle node. An orchestrator health-checks each one, restarts what goes down, and tears down a 50-robot fleet in about 4 seconds.</div>
+        <div class="card-desc">Every component is a ROS 2 lifecycle node. An orchestrator health-checks each one, restarts anything that fails, and shuts down a 50-robot fleet in about 4 seconds.</div>
       </div>
       <div class="lp-feat">
         <i class="ti ti-file-code" aria-hidden="true"></i>
-        <div class="card-title">Rules as data, not code</div>
-        <div class="card-desc">Robot actions and tasks are written in a PDDL-inspired YAML language and type-checked at load, so a new robot type or job is a config file, not a code change.</div>
+        <div class="card-title">Tasks defined in config</div>
+        <div class="card-desc">Robot actions and tasks are written in a PDDL-inspired YAML format that is type-checked at load. Adding a robot type or task means writing a config file.</div>
       </div>
       <div class="lp-feat">
         <i class="ti ti-git-branch" aria-hidden="true"></i>
-        <div class="card-title">Branchable, recorded runs</div>
-        <div class="card-desc">Every run is recorded to rosbag. Any moment can be revisited, branched with one change, and compared side by side, all from a fixed seed so comparisons are fair.</div>
+        <div class="card-title">Recorded, branchable runs</div>
+        <div class="card-desc">Every run is recorded to rosbag. You can return to any moment, change one thing, and compare the two runs side by side. Fixed seeds keep the comparison fair.</div>
       </div>
       <div class="lp-feat">
         <i class="ti ti-network" aria-hidden="true"></i>
-        <div class="card-title">Scaled past middleware limits</div>
-        <div class="card-desc">At around 250 nodes, Fast DDS started dropping service replies during discovery. Moving to Cyclone DDS and raising its participant limit got 50 robots booting cleanly.</div>
+        <div class="card-title">Scaling to 50 robots</div>
+        <div class="card-desc">Around 250 nodes, Fast DDS began dropping service replies during discovery. Switching to Cyclone DDS and raising its participant limit let all 50 robots boot cleanly.</div>
       </div>
     </div>
   </div>
 
   <div class="blog-section">
     <div class="eyebrow">Operator interface</div>
-    <h2 class="section-h">Build, run, and analyze, with a human in the loop</h2>
-    <p class="body-text">The browser interface follows the experiment workflow. Build lets users drag and drop robots, pads, chargers, and obstacles, and define new robot archetypes. Run animates the simulation live, and in review mode it pauses so an operator can approve, reroute, or reassign each robot's plan. Analyze plots tasks completed, stalls, and fleet utilization, and exports everything to CSV for further analysis.</p>
+    <h2 class="section-h">A browser console for building, running, and reviewing experiments</h2>
+    <p class="body-text">The console has three tabs that follow the experiment workflow. In Build, users place robots, pads, chargers, and obstacles, and define new robot types. Run animates the simulation live; in review mode it pauses so an operator can approve, reroute, or reassign each robot's plan. Analyze plots tasks completed, stalls, and fleet utilization, and exports the data to CSV.</p>
     <div class="lp-row">
       <div class="img-block" style="flex:1.069;">
         <img src="Media\LunarPad\Lunar_PlanReplans.png" alt="Operator replans on a lunar pad">
@@ -1564,8 +1559,8 @@ button{font-family:var(--sans);cursor:pointer;}
 
   <div class="blog-section">
     <div class="eyebrow">Behavior heuristics</div>
-    <h2 class="section-h">Breaking deadlock when thirty robots share the same pads</h2>
-    <p class="body-text">Nav2 plans around static obstacles but has no strategy for other robots that are also moving and replanning. I added a supervisory layer that leaves Nav2 in control until a conflict is detected, then takes over motion commands until it clears. Each heuristic is a plugin that can be swapped per robot at runtime.</p>
+    <h2 class="section-h">Resolving deadlocks between robots</h2>
+    <p class="body-text">Nav2 plans around static obstacles but has no way to negotiate with other robots that are also moving and replanning. I added a supervisory layer that leaves Nav2 in control until it detects a conflict, then takes over motion commands until the conflict clears. Each heuristic is a plugin that can be assigned per robot at runtime.</p>
 
     <div class="lp-car">
       <div class="lp-panels">
@@ -1574,7 +1569,7 @@ button{font-family:var(--sans);cursor:pointer;}
             <div class="lp-media"><img src="Media\LunarPad\Lunar_Nav2Deadlock.png" alt="Robots deadlocked with Nav2 only"></div>
             <div>
               <div class="label-mini teal">The problem</div>
-              <p class="body-text">With Nav2 alone, every other robot is just a moving obstacle. When scanners converge on the same pad, they block each other's paths, replan into each other, and lock up. In this run the upper cluster jammed and a smaller deadlock near the bottom never cleared for the rest of the experiment.</p>
+              <p class="body-text">With Nav2 alone, other robots are just moving obstacles. When several scanners head for the same pad, they block each other, replan into each other, and lock up. In this run the upper cluster jammed, and a smaller deadlock near the bottom never cleared.</p>
             </div>
           </div>
         </div>
@@ -1582,8 +1577,8 @@ button{font-family:var(--sans);cursor:pointer;}
           <div class="lp-split">
             <div class="lp-media"><img src="Media\LunarPad\Lunar_RightHandHeuristic.png" alt="Robots escaping deadlock with the right-hand heuristic"></div>
             <div>
-              <div class="label-mini teal">Fully decentralized</div>
-              <p class="body-text">Modeled on a roundabout. After a few failed replans, a robot draws a virtual circle centered on its neighbors within a 10 m window and drives counterclockwise around it at reduced speed until it can rejoin its original path. It only needs to know where nearby robots are, which a real robot could get from cameras or radar.</p>
+              <div class="label-mini teal">Decentralized</div>
+              <p class="body-text">Works like a roundabout. After a few failed replans, a robot draws a circle around its neighbors within a 10 m window and drives counterclockwise around it at reduced speed until it can rejoin its path. It only needs the positions of nearby robots, which a real robot could get from cameras or radar.</p>
             </div>
           </div>
         </div>
@@ -1591,8 +1586,8 @@ button{font-family:var(--sans);cursor:pointer;}
           <div class="lp-split">
             <div class="lp-media"><img src="Media\LunarPad\Lunar_SingleGoHeuristic.png" alt="Single-go heuristic releasing one robot from a zone"></div>
             <div>
-              <div class="label-mini teal">Centrally coordinated</div>
-              <p class="body-text">Stalled robots ask a coordinator for help. It groups them into a 10 by 10 m zone and releases one at a time, starting with the robot nearest the edge since it is least likely to be boxed in. If several rounds pass with no progress, a fallback sends every robot back out the side it came from.</p>
+              <div class="label-mini teal">Centralized</div>
+              <p class="body-text">Stalled robots ask a coordinator for help. It groups them within a 10 by 10 m zone and releases them one at a time, starting with the robot nearest the edge, since it is least likely to be boxed in. If several rounds pass without progress, every robot backs out the side it came in from.</p>
             </div>
           </div>
         </div>
@@ -1601,7 +1596,7 @@ button{font-family:var(--sans);cursor:pointer;}
             <div class="lp-media"><img src="Media\LunarPad\Lunar_VelocityObstacleHeuristic.png" alt="Robots avoiding predicted collisions with the velocity-obstacle heuristic"></div>
             <div>
               <div class="label-mini teal">Predictive</div>
-              <p class="body-text">Each robot projects its neighbors' paths forward, assuming they won't yield. If its own path comes too close, it samples alternative waypoints, throws out any that collide, and takes the one that deviates least from its plan. If nothing works, it backs slowly away from the robot it's stuck on.</p>
+              <p class="body-text">Each robot projects its neighbors' paths forward, assuming they will not yield. If its own path comes too close, it samples alternative waypoints, discards any that collide, and picks the one closest to its original plan. If none work, it backs slowly away from the robot blocking it.</p>
             </div>
           </div>
         </div>
@@ -1614,7 +1609,7 @@ button{font-family:var(--sans);cursor:pointer;}
       </div>
     </div>
 
-    <p class="body-text" style="margin-top:2rem;">To compare them, I ran 30 scanners across four pads for 50 minutes per configuration. All three heuristics completed more tasks than Nav2 alone and cut stall incidents from 57 to between 7 and 16. Right-hand came out slightly ahead, though with untuned parameters the ranking between the three could still shift. The main contribution is less the numbers than the infrastructure that makes comparisons like this easy to run.</p>
+    <p class="body-text" style="margin-top:2rem;">To compare them, I ran 30 scanners across four pads for 50 minutes per configuration. All three heuristics completed more tasks than Nav2 alone and cut stalls from 57 to between 7 and 16. Right-hand did slightly best, but the parameters were untuned, so the ranking among the three could change. The bigger contribution is the infrastructure that makes this kind of comparison easy to run.</p>
 
     <div class="lp-car">
       <div class="lp-panels">
@@ -1636,8 +1631,8 @@ button{font-family:var(--sans);cursor:pointer;}
 
   <div class="blog-section">
     <div class="eyebrow">Task allocation</div>
-    <h2 class="section-h">Stationing robots instead of chasing the nearest task</h2>
-    <p class="body-text">The allocator is swappable too, with three greedy baselines for future research to beat. Greedy nearest sends each free robot to its closest task, which looked efficient but made the whole fleet swarm one pad, exhaust it, then migrate together to the next. A stationed variant splits robots across zones around each pad. It starts slower because robots travel to their stations first, then pulls ahead with steadier throughput.</p>
+    <h2 class="section-h">Comparing task allocators</h2>
+    <p class="body-text">The allocator is also a plugin, and I wrote three greedy baselines for future work to compare against. Greedy nearest sends each free robot to its closest task. In practice the whole fleet swarms one pad, finishes it, and migrates together to the next. A stationed variant assigns robots to zones around each pad. It starts slower, since robots first travel to their stations, then pulls ahead with steadier throughput.</p>
 
     <div class="lp-car">
       <div class="lp-panels">
@@ -1668,9 +1663,9 @@ button{font-family:var(--sans);cursor:pointer;}
 
   <div class="blog-section">
     <div class="eyebrow">Hardware</div>
-    <h2 class="section-h">The same stack driving a real robot</h2>
+    <h2 class="section-h">Running the stack on a real robot</h2>
     <div class="lp-hw-split">
-      <p class="body-text" style="margin:0;">As a proof of concept for future physical experiments, I connected the stack to an MBot over Wi-Fi through a custom ROS 2 bridge. In hardware mode, the world module reads poses from the robot instead of simulating them, and the task allocator, Nav2, behavior heuristics, and data collection all run unchanged. Pose currently comes from wheel odometry, which drifts, so the MBot's lidar is the next step for localization before real multi-robot trials.</p>
+      <p class="body-text" style="margin:0;">As a first step toward physical experiments, I connected the stack to an MBot over Wi-Fi through a custom ROS 2 bridge. In hardware mode the world module reads the robot's pose instead of simulating it, and the allocator, Nav2, heuristics, and data collection run unchanged. Pose currently comes from wheel odometry, which drifts, so adding the MBot's lidar for localization is the next step before multi-robot trials.</p>
       <div class="lp-car lp-bare">
         <div class="lp-panels">
           <div class="lp-panel on">
@@ -1685,7 +1680,7 @@ button{font-family:var(--sans);cursor:pointer;}
               <div class="lp-hw-sim"><img src="Media\LunarPad\Lunar_HardwareSim_Waypoint.png" alt="Simulator view at SCAN-2"></div>
               <div class="lp-hw-photo"><img src="Media\LunarPad\Lunar_HardwareMBot_Waypoint.png" alt="MBot at SCAN-2"></div>
             </div>
-            <div class="img-caption lp-cap">Sent to SCAN-2 for a scan, the MBot lands roughly on the waypoint</div>
+            <div class="img-caption lp-cap">Sent to SCAN-2, the MBot stops close to the waypoint</div>
           </div>
         </div>
         <div class="lp-tabs">
@@ -1825,7 +1820,6 @@ button{font-family:var(--sans);cursor:pointer;}
   <div class="detail-meta" style="margin-top:1.25rem;">AERO 740 Final Project · University of Michigan · Fall 2026</div>
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;margin-bottom:2rem;">
     <h1 class="detail-title" style="margin-bottom:0;">Cooperative Aerial Rescue</h1>
-    <a href="#" target="_blank" class="btn-link">↗ [Github]</a>
   </div>
 
   <div class="blog-section">
